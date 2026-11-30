@@ -1,0 +1,34 @@
+[project]
+name = "binom-connector"
+version = "0.5.4"
+readme = "README.md"
+authors = [{name = "Adsman"}]
+license = "MIT"
+license-files = ["LICENSE"]
+description = "Independent Binom v2 API client, CLI and stdio MCP"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "httpx==0.28.1",
+    "mcp==1.30.0",
+    "cryptography==50.0.2",
+    "tzdata>=2026.1,<2027",
+    "jsonschema==4.26.0",
+    "referencing==0.37.0",
+]
+
+[project.scripts]
+binom-api = "binom_connector.cli:main"
+binom-mcp-custom = "binom_connector.mcp_server:main"
+
+[build-system]
+requires = ["hatchling==1.29.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/binom_connector"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"README.md" = "binom_connector/data/README.md"
+"README.en.md" = "binom_connector/data/README.en.md"
+"LICENSE" = "binom_connector/data/LICENSE"
+"docs" = "binom_connector/data/docs"

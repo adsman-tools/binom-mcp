@@ -1,12 +1,39 @@
 # Binom MCP + CLI quick start
 
-## Install locally
+<a id="install-locally"></a>
 
-Use CPython 3.14. To install a verified local wheel, start in the directory
-where you want the virtual environment. If you already have the repository
-open, [install from the current directory](#install-from-local-source).
+## Install from local source
+
+Use CPython 3.14. If using a source archive, extract it first. Run these
+commands from the directory containing `pyproject.toml`.
 Pip may fetch dependencies from the Python package index. See the
 [platform matrix](#platform-matrix) for supported environments.
+
+### Windows PowerShell
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+$binom = (Resolve-Path .\.venv\Scripts\binom-api.exe).Path
+& $binom --version
+```
+
+### Linux and macOS shell
+
+```sh
+python3.14 -m venv .venv
+binom_python="$PWD/.venv/bin/python"
+binom="$PWD/.venv/bin/binom-api"
+"$binom_python" -m pip install .
+"$binom" --version
+```
+
+Once the CLI prints its version, [connect your tracker](#connect-one-tracker).
+
+## Install from a local wheel
+
+If a verified local wheel is already available, run the commands below in
+the directory where the virtual environment should be created.
 
 ### Windows PowerShell
 
@@ -28,6 +55,8 @@ binom="$PWD/.venv/bin/binom-api"
 "$binom_python" -m pip install "$wheel"
 "$binom" --version
 ```
+
+## MCP launcher
 
 Use the absolute path to the server from the same environment in the client
 configuration. On Windows it is `.venv/Scripts/binom-mcp-custom.exe`, and on
@@ -294,30 +323,6 @@ Text Import Wizard, select the columns and choose **Text** in step 3.
 Keep the credential, profile, state, CSV and OpenAPI export private.
 For reports fetched directly through MCP and commands with readback, see
 [Operations](OPERATIONS.md).
-
-## Install from local source
-
-Run these commands from the root of the source checkout you already have, the
-directory containing `pyproject.toml`.
-
-```powershell
-py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install .
-$binom = (Resolve-Path .\.venv\Scripts\binom-api.exe).Path
-& $binom --version
-```
-
-### Linux and macOS shell
-
-```sh
-python3.14 -m venv .venv
-binom_python="$PWD/.venv/bin/python"
-binom="$PWD/.venv/bin/binom-api"
-"$binom_python" -m pip install .
-"$binom" --version
-```
-
-Once the CLI prints its version, [connect your tracker](#connect-one-tracker).
 
 ## Local tests
 

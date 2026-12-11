@@ -27,7 +27,7 @@ The catalog lists **386 Binom API operations**. The package includes **30 MCP to
 
 [All MCP tools and CLI commands](docs/OPERATIONS.md#operation-reference)
 
-## Data and access
+## Security
 
 The API key is stored in a local file on the computer running the connector. The MCP server and CLI use it to make HTTPS requests directly to the Binom API.
 
